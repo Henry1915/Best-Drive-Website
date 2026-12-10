@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # SMS_PROVIDER holds a provider name (e.g. the one the SMS code switches on), not a credential,
+  # so it legitimately appears in source. Keep scanning every other secret.
+  SECRETS_SCAN_OMIT_KEYS = "SMS_PROVIDER"
 
 [functions]
   node_bundler = "esbuild"
