@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Passenger Access</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="passenger">
+<div id="site-top"></div>
+<section class="pagehead"><div class="wrap"><h1>Passenger access</h1><p>A backup way to request a ride and follow your trip. The Best Ride Passenger App is the main way to ride.</p></div></section>
+<section class="section"><div class="wrap split">
+ <div>
+  <div id="plogin" class="panel" style="margin-bottom:20px">
+   <h2>Sign in to request a ride</h2>
+   <div class="field"><label for="pn0">Phone number</label><input id="pn0" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 000 0000"></div>
+   <div class="field"><label for="pc0">6-digit code</label><div class="row" style="flex-wrap:nowrap"><input id="pc0" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn btn-ghost" id="psend" type="button">Send code</button></div><span class="hint" id="pmsg"></span></div>
+   <div class="field err" id="perr" role="alert" style="margin:0 0 8px"></div>
+   <button class="btn btn-primary" id="pgo" type="button">Sign in</button>
+  </div>
+  <form id="rf" class="panel" novalidate hidden>
+   <h2>Request a ride</h2>
+      <div class="field"><label for="pu">Pickup</label><input id="pu" placeholder="Where are you?"></div>
+   <div class="field"><label for="de">Destination</label><input id="de" placeholder="Where are you going?"></div>
+   <fieldset><legend>Ride type</legend><div class="choices">
+    <label class="choice"><input type="radio" name="rt" value="Car" checked><span>Car</span></label>
+    <label class="choice"><input type="radio" name="rt" value="Okada"><span>Okada</span></label>
+    <label class="choice"><input type="radio" name="rt" value="Moto"><span>Delivery</span></label></div></fieldset>
+   <div id="parcel" hidden>
+    <div class="field"><label for="pi">What are you sending?</label><input id="pi" maxlength="120" placeholder="e.g. A small box of documents"></div>
+    <div class="field"><label for="pn">Receiver name</label><input id="pn" maxlength="80"></div>
+    <div class="field"><label for="pp">Receiver phone</label><input id="pp" type="tel" maxlength="20"></div>
+   </div>
+   <div class="field err" id="rerr" role="alert" style="margin:0 0 8px"></div>
+   <button class="btn btn-primary" type="submit">Request ride</button>
+  </form>
+ </div>
+ <div>
+  <div class="panel" id="trip" aria-live="polite">
+   <h2>Your trip</h2>
+   <p class="muted" id="tmsg">No active trip. Your trip status appears here after you request a ride.</p>
+   <div id="tbody" hidden>
+    <div class="row" style="justify-content:space-between"><b class="mono" id="tid"></b><span class="pill info" id="tpill"></span></div>
+    <dl class="kv" style="margin:14px 0"><dt>Route</dt><dd id="troute"></dd><dt>Ride type</dt><dd id="ttype"></dd><dt>Driver</dt><dd id="tdrv">Looking for a driver</dd></dl>
+    <ol class="timeline" id="tline"></ol>
+    <button class="btn btn-ghost btn-sm" type="button" id="cancel">Cancel trip</button>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:20px"><h3>Need help with a trip?</h3><p class="muted">Report a problem or a lost item with your trip ID.</p><a class="btn btn-ghost" href="support.html">Go to support</a></div>
+ </div>
+</div></section>
+<div id="site-bottom"></div>
+<script src="app.js"></script>
+<script src="passenger.js"></script>
+</body></html>

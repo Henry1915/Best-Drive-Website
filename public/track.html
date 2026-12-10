@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>Follow a trip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="track">
+<div id="site-top"></div>
+<section class="pagehead"><div class="wrap"><h1>Follow a trip</h1><p>Someone shared their Best Ride trip with you.</p></div></section>
+<section class="section"><div class="wrap" style="max-width:640px">
+ <div id="trackmap" class="mapbox" style="height:320px;border-radius:18px;background:#E9E4F5"></div>
+ <div class="panel" style="margin-top:16px" id="info" aria-live="polite">Loading...</div>
+</div></section>
+<div id="site-bottom"></div><script src="app.js"></script><script src="map.js"></script>
+<script>
+(function(){
+ var tok=new URLSearchParams(location.search).get("t"),E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var LBL={requested:"Looking for a driver",assigned:"Driver on the way",arrived:"Driver has arrived",started:"Trip in progress",completed:"Trip finished",cancelled:"Trip cancelled"};
+ async function load(){
+  try{var r=await API("GET","/track/"+encodeURIComponent(tok||"x")),t=r.trip,pins=[];
+   if(t.pickupCoords)pins.push({lat:t.pickupCoords.lat,lng:t.pickupCoords.lng,kind:"pickup"});if(t.destCoords)pins.push({lat:t.destCoords.lat,lng:t.destCoords.lng,kind:"dest"});
+   var dl=t.driverLocation;if(dl&&!dl.stale)pins.push({lat:dl.lat,lng:dl.lng,kind:"car"});
+   BRMap.draw(document.getElementById("trackmap"),{pins:pins,tiles:false,center:{lat:7.34,lng:-2.33}});
+   var v=t.driver&&t.driver.vehicle||{};
+   document.getElementById("info").innerHTML="<h2>"+E(LBL[t.status]||t.status)+"</h2>"+(t.driver?"<p><b>"+E(t.driver.firstName)+"</b> &middot; "+E([v.colour,v.model,v.registration].filter(Boolean).join(" "))+"</p>":"")+(dl&&dl.stale?'<p class="muted">The driver\'s location is not updating right now.</p>':"")+"<p class=\"muted\">From "+E(t.pickup)+" to "+E(t.destination)+"</p>";
+   if(["completed","cancelled"].indexOf(t.status)<0)setTimeout(load,5000)
+  }catch(e){document.getElementById("info").innerHTML="<h2>This link is no longer active</h2><p class=\"muted\">Trip links stop working an hour after the trip ends.</p>"}
+ }
+ load();
+})();
+</script>
+</body></html>

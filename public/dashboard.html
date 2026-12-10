@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="admin">
+<div id="site-top" hidden></div>
+<div class="dash">
+ <aside class="side" aria-label="Dashboard menu">
+  <a class="side-logo" href="index.html" aria-label="Best Ride home"><svg viewBox="0 0 96 96" width="30" height="30"><path d="M48 8c-16 0-28 12-28 27 0 20 28 51 28 51s28-31 28-51C76 20 64 8 48 8z" fill="#fff"/><circle cx="48" cy="35" r="11" fill="#F5B700"/></svg><span>Best Ride</span></a>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <button class="side-out" id="so" type="button">Sign out</button>
+ </aside>
+ <main class="dmain">
+  <header class="dtop"><div><h1>Admin dashboard</h1><p id="who">&nbsp;</p></div><span class="avatar-s" aria-hidden="true">BR</span></header>
+  <div id="view"></div>
+ </main>
+</div>
+<aside class="drawer" id="drawer" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></div></aside>
+<div id="site-bottom" hidden></div>
+<script src="app.js"></script><script src="map.js"></script><script src="dashboard.js"></script>
+</body></html>

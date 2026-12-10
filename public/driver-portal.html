@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Driver Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="portal">
+<div id="site-top"></div>
+<section class="pagehead"><div class="wrap"><h1>Driver portal</h1><p>Track your application, see your Driver ID, request a break or reactivate your account.</p></div></section>
+<section class="section"><div class="wrap">
+ <div id="login" class="panel" style="max-width:460px">
+  <div class="tabs" role="tablist" id="lmode"><button role="tab" aria-selected="true" data-m="driver">Driver ID</button><button role="tab" aria-selected="false" data-m="applicant">Applicant</button></div>
+  <div id="m-driver">
+   <h2>Driver sign in</h2>
+   <div class="field"><label for="did">Driver ID</label><input id="did" autocomplete="username" placeholder="BR-000841"></div>
+   <div class="field"><label for="dpw">Password</label><input id="dpw" type="password" autocomplete="current-password"></div>
+   <div class="field err" id="derr" role="alert" style="margin:0 0 8px"></div>
+   <button class="btn btn-primary" id="dgo" type="button">Sign in</button>
+   <p class="muted" style="margin:12px 0 0"><a href="#" id="dfirst">First time? Create your password</a> &middot; <a href="#" id="dforgot">Forgot password</a></p>
+   <div id="dsetup" hidden style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+    <p class="muted" id="dsmsg">We send a code to the phone number on your application.</p>
+    <button class="btn btn-ghost btn-sm" id="dsend" type="button">Send code</button>
+    <div class="field" style="margin-top:12px"><label for="dcode">6-digit code</label><input id="dcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+    <div class="field"><label for="dnew">New password</label><input id="dnew" type="password" autocomplete="new-password"><span class="hint">At least 8 characters with upper and lower case, a number and a special character.</span></div>
+    <button class="btn btn-primary" id="dsave" type="button">Save password and sign in</button>
+   </div>
+  </div>
+  <div id="m-applicant" hidden>
+   <h2>Track your application</h2>
+   <div class="field"><label for="lphone">Phone number</label><input id="lphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 000 0000"></div>
+   <div class="field"><label for="lcode">6-digit code</label><div class="row" style="flex-wrap:nowrap"><input id="lcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn btn-ghost" id="lsend" type="button">Send code</button></div><span class="hint" id="lmsg"></span></div>
+   <div class="field err" id="lerr" role="alert" style="margin:0 0 8px"></div>
+   <button class="btn btn-primary" id="lgo" type="button">Sign in</button>
+   <p class="muted" style="margin:16px 0 0">New here? <a href="apply.html">Start an application</a>.</p>
+  </div>
+ </div>
+ <div id="app" hidden>
+  <div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn btn-ghost btn-sm" id="out" type="button">Sign out</button></div>
+  <div class="tabs" role="tablist" id="tabs">
+   <button role="tab" aria-selected="true" data-t="status">Status</button>
+   <button role="tab" aria-selected="false" data-t="break">Temporary break</button>
+   <button role="tab" aria-selected="false" data-t="react">Reactivation</button>
+  </div>
+  <div id="t-status"></div><div id="t-break" hidden></div><div id="t-react" hidden></div>
+ </div>
+</div></section>
+<div id="site-bottom"></div>
+<script src="app.js"></script><script src="portal.js"></script>
+</body></html>

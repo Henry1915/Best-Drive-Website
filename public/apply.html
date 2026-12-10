@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Driver Application</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="driver">
+<div id="site-top"></div>
+<section class="pagehead"><div class="wrap"><h1>Driver application</h1><p>Takes about 10 minutes. Your progress is saved on this device as a draft.</p></div></section>
+<section class="section"><div class="wrap" style="max-width:760px">
+ <ol class="stepper" id="stepper" aria-label="Progress"></ol>
+ <form id="f" novalidate>
+ <div class="panel">
+  <div data-step="0">
+   <h2>Personal details</h2>
+   <div class="fgrid">
+    <div class="field"><label for="fullName">Full legal name</label><input id="fullName" name="fullName" autocomplete="name" required><span class="hint">As it appears on your Ghana Card.</span></div>
+    <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" required></div>
+    <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 000 0000" required></div>
+    <div class="field"><label for="email">Email <span class="muted">(if you have one)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+   </div>
+   <div class="field"><label for="address">Residential address</label><textarea id="address" name="address" required></textarea></div>
+  </div>
+  <div data-step="1" hidden>
+   <h2>Identity</h2>
+   <div class="fgrid">
+    <div class="field"><label for="ghanaCard">Ghana Card number</label><input id="ghanaCard" name="ghanaCard" placeholder="GHA-000000000-0" required></div>
+   </div>
+   <div class="fgrid">
+    <div class="field"><label for="gcFront">Ghana Card, front</label><input id="gcFront" name="gcFront" type="file" accept="image/*,.pdf" required></div>
+    <div class="field"><label for="gcBack">Ghana Card, back</label><input id="gcBack" name="gcBack" type="file" accept="image/*,.pdf" required></div>
+    <div class="field"><label for="selfie">Clear photo of your face</label><input id="selfie" name="selfie" type="file" accept="image/*" required><span class="hint">Face the camera in good light. No sunglasses or hat.</span></div>
+   </div>
+  </div>
+  <div data-step="2" hidden>
+   <h2>Driving licence</h2>
+   <div class="fgrid">
+    <div class="field"><label for="licNo">Licence number</label><input id="licNo" name="licNo" required></div>
+    <div class="field"><label for="licClass">Licence class</label><input id="licClass" name="licClass" placeholder="e.g. B" required></div>
+    <div class="field"><label for="licExp">Expiry date</label><input id="licExp" name="licExp" type="date" required></div>
+   </div>
+   <div class="fgrid">
+    <div class="field"><label for="licFront">Licence, front</label><input id="licFront" name="licFront" type="file" accept="image/*,.pdf" required></div>
+    <div class="field"><label for="licBack">Licence, back</label><input id="licBack" name="licBack" type="file" accept="image/*,.pdf" required></div>
+   </div>
+  </div>
+  <div data-step="3" hidden>
+   <h2>Your vehicle</h2>
+   <fieldset><legend>Vehicle type</legend><div class="choices">
+    <label class="choice"><input type="radio" name="vType" value="Car" checked><span>Car</span></label>
+    <label class="choice"><input type="radio" name="vType" value="Okada"><span>Okada</span></label>
+    <label class="choice"><input type="radio" name="vType" value="Moto"><span>Moto (delivery)</span></label></div></fieldset>
+   <div class="fgrid">
+    <div class="field"><label for="vReg">Registration number</label><input id="vReg" name="vReg" placeholder="GR 0000-24" required></div>
+    <div class="field"><label for="vModel">Make and model</label><input id="vModel" name="vModel" placeholder="Toyota Corolla" required></div>
+    <div class="field"><label for="vColour">Colour</label><input id="vColour" name="vColour" required></div>
+   </div>
+   <fieldset><legend>Who owns the vehicle?</legend><div class="choices">
+    <label class="choice"><input type="radio" name="owner" value="own" checked><span>I own it</span></label>
+    <label class="choice"><input type="radio" name="owner" value="rented"><span>Rented or lent to me</span></label></div></fieldset>
+   <div class="field"><label for="vDocs">Vehicle documents</label><input id="vDocs" name="vDocs" type="file" accept="image/*,.pdf" multiple required><span class="hint">Registration and insurance or roadworthy papers that apply to your vehicle.</span></div>
+   <div class="field" id="authBox" hidden><label for="vAuth">Proof you may use this vehicle</label><input id="vAuth" name="vAuth" type="file" accept="image/*,.pdf"><span class="hint">For example a rental agreement or a signed letter from the owner.</span></div>
+  </div>
+  <div data-step="4" hidden>
+   <h2>Emergency contact</h2>
+   <div class="fgrid">
+    <div class="field"><label for="ecName">Name</label><input id="ecName" name="ecName" required></div>
+    <div class="field"><label for="ecRel">Relationship</label><input id="ecRel" name="ecRel" placeholder="e.g. Sister" required></div>
+    <div class="field"><label for="ecPhone">Phone number</label><input id="ecPhone" name="ecPhone" type="tel" inputmode="tel" required></div>
+   </div>
+  </div>
+  <div data-step="5" hidden>
+   <h2>Verify your phone and submit</h2>
+   <p>We will send a code to <b id="phoneShow"></b>.</p>
+   <div class="row" style="align-items:flex-end;margin-bottom:12px">
+    <div class="field" style="margin:0;flex:1 1 160px"><label for="otp">6-digit code</label><input id="otp" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+    <button class="btn btn-ghost" type="button" id="sendOtp">Send code</button>
+   </div>
+   <p class="hint muted" id="otpMsg"></p>
+   <label class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap;margin-top:8px"><input type="checkbox" id="agree" style="width:22px;min-height:22px;margin-top:3px;flex:none"><span>I confirm the details are true and I agree to the identity checks described in the <a href="privacy.html" target="_blank" rel="noopener">privacy terms</a>.</span></label>
+  </div>
+  <div class="field err" id="stepErr" role="alert" style="margin:16px 0 0"></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px">
+   <button class="btn btn-ghost" type="button" id="back">Back</button>
+   <div class="row"><button class="btn btn-ghost" type="button" id="save">Save draft</button><button class="btn btn-primary" type="button" id="next">Continue</button></div>
+  </div>
+ </div>
+ </form>
+ <div id="done" hidden>
+  <div class="note good"><strong>Application submitted</strong><p>Your application is pending review. Reference: <b class="mono" id="ref"></b></p></div>
+  <div class="panel"><h2>What happens now</h2><ul class="checklist"><li><span>Staff review your identity, licence and vehicle documents.</span></li><li><span>If anything is unclear we will ask you to correct it.</span></li><li><span>Your permanent Driver ID is issued only after approval.</span></li></ul>
+  <div class="row" style="margin-top:16px"><a class="btn btn-primary" href="driver-portal.html">Track your application</a><a class="btn btn-ghost" href="index.html">Back to home</a></div></div>
+ </div>
+</div></section>
+<div id="site-bottom"></div>
+<script src="app.js"></script>
+<script src="apply.js"></script>
+</body></html>

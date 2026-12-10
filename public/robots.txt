@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dashboard.html
+Disallow: /admin-login.html
+Disallow: /track.html
+Disallow: /api/

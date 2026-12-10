@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Support</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="support">
+<div id="site-top"></div>
+<section class="pagehead"><div class="wrap"><h1>Support</h1><p>Help for passengers and drivers.</p></div></section>
+<section class="section"><div class="wrap split">
+ <div>
+  <h2>Contact Best Ride</h2>
+  <div class="note warn"><strong>Contact details to be added</strong><p>The support phone number, email and emergency escalation process have not been confirmed yet.</p></div>
+  <dl class="kv"><dt>Phone</dt><dd class="muted">To be confirmed</dd><dt>Email</dt><dd class="muted">To be confirmed</dd><dt>Emergency</dt><dd class="muted">To be confirmed</dd></dl>
+  <h3 style="margin-top:28px">Common questions</h3>
+  <details class="panel" style="margin-bottom:10px"><summary><b>When do I get my Driver ID?</b></summary><p style="margin:10px 0 0">Only after staff approve your application. It stays the same for life, even if you stop driving and return.</p></details>
+  <details class="panel" style="margin-bottom:10px"><summary><b>Can I pause driving?</b></summary><p style="margin:10px 0 0">Yes. Request a temporary break at least 10 days before it starts. It can last up to 40 days and needs approval.</p></details>
+  <details class="panel" style="margin-bottom:10px"><summary><b>I was online but got no ride requests. Will I be deactivated?</b></summary><p style="margin:10px 0 0">No. Being online without ride requests is not treated as choosing not to work.</p></details>
+  <details class="panel"><summary><b>I left something in a car.</b></summary><p style="margin:10px 0 0">Send a lost-item report with your trip ID using the form on this page.</p></details>
+ </div>
+ <form id="sf" class="panel" novalidate>
+  <h2>Send a report</h2>
+  <fieldset><legend>Type</legend><div class="choices">
+   <label class="choice"><input type="radio" name="st" value="Complaint" checked><span>Complaint</span></label>
+   <label class="choice"><input type="radio" name="st" value="Lost item"><span>Lost item</span></label>
+   <label class="choice"><input type="radio" name="st" value="Other"><span>Other</span></label></div></fieldset>
+  <div class="field"><label for="tid">Trip ID</label><input id="tid" placeholder="TRIP-00000"></div>
+  <div class="field"><label for="sc">Your phone number</label><input id="sc" type="tel" inputmode="tel"></div>
+  <div class="field"><label for="sm">What happened?</label><textarea id="sm"></textarea></div>
+  <div class="field err" id="serr" role="alert" style="margin:0 0 8px"></div>
+  <button class="btn btn-primary" type="submit">Send report</button>
+ </form>
+</div></section>
+<script>document.getElementById("sf").onsubmit=function(e){e.preventDefault();var f=this;serr.textContent="";API("POST","/reports",{type:document.querySelector("[name=st]:checked").value,tripId:tid.value,phone:sc.value,message:sm.value}).then(function(r){BR.toast("Report sent. Reference "+r.report.id);f.reset()}).catch(function(x){serr.textContent=x.message})}</script>
+<div id="site-bottom"></div><script src="app.js"></script>
+</body></html>

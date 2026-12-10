@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Admin Login</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body data-page="admin">
+<div id="site-top"></div>
+<section class="pagehead"><div class="wrap"><h1>Admin login</h1><p>Authorised Best Ride staff only.</p></div></section>
+<section class="section"><div class="wrap" style="max-width:480px">
+ <form class="panel" id="lf" novalidate>
+  <h2>Staff sign in</h2>
+  <div id="step1"><div class="field"><label for="em">Staff email</label><input id="em" type="email" autocomplete="username"></div>
+  <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div></div>
+  <div id="step2" hidden><div class="field"><label for="cd">Code from your authenticator app</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="12"><span class="hint">Lost your phone? Enter one of your backup codes instead.</span></div></div>
+  <div class="field err" id="er" role="alert" style="margin:0 0 8px"></div>
+  <button class="btn btn-primary" type="submit">Sign in</button>
+  <p class="muted" style="margin:16px 0 0;font-size:.88rem">Sign-in attempts and actions are recorded.</p>
+ </form>
+</div></section>
+<script>
+var tk=null;
+document.getElementById("lf").onsubmit=function(e){e.preventDefault();er.textContent="";
+ if(tk){API("POST","/admin/login/2fa",{ticket:tk,code:cd.value}).then(function(r){location.href="dashboard.html"+(r.backupLeft!=null?"#backup":"")}).catch(function(x){er.textContent=x.message;if(x.status===401&&/again/.test(x.message)){location.reload()}});return}
+ API("POST","/admin/login",{email:em.value,password:pw.value}).then(function(r){
+  if(r.mfa){tk=r.ticket;document.getElementById("step1").hidden=true;document.getElementById("step2").hidden=false;cd.focus();return}
+  location.href="dashboard.html"}).catch(function(x){er.textContent=x.message})}
+</script>
+<div id="site-bottom"></div><script src="app.js"></script></body></html>
